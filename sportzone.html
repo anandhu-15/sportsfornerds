@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="SportsForNerds — Your ultimate sports news portal. Football, Cricket, Basketball, Tennis and more."/>
+  <meta property="og:title" content="SportsForNerds by Anandhu S"/>
+  <meta property="og:description" content="Live sports news, updates and community for every fan."/>
+  <title>SportsForNerds — Every Sport. Every Story.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,800;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #0d0d0d;
+      --surface: #161616;
+      --card:    #1c1c1c;
+      --border:  #2a2a2a;
+      --red:     #e63329;
+      --red-dim: rgba(230,51,41,0.12);
+      --white:   #f2f2f2;
+      --muted:   #888;
+      --green:   #2ecc71;
+      --yellow:  #f1c40f;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--red);
+      padding: 0.45rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 40s linear infinite;
+    }
+    .ticker-inner span { margin: 0 3rem; }
+    .ticker-inner span::before { content: '⚡ '; }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      height: 58px;
+      gap: 2rem;
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+      overflow-x: auto;
+      flex: 1;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      display: block;
+      padding: 0.4rem 0.75rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-radius: 3px;
+      white-space: nowrap;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); background: var(--border); }
+    .nav-actions { display: flex; gap: 0.5rem; margin-left: auto; flex-shrink: 0; }
+    .btn {
+      padding: 0.4rem 1rem;
+      border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-red   { background: var(--red); color: #fff; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+    @media (max-width: 900px) {
+      .grid-main { grid-template-columns: 1fr; }
+      nav .nav-links { display: none; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 3rem 0 2rem;
+    }
+    .hero-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--red); }
+    .hero p { color: var(--muted); max-width: 520px; font-size: 1rem; }
+
+    /* ── SECTION HEADER ── */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .sec-head h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .sec-head h2 .accent { color: var(--red); }
+    .sec-head a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--red);
+      letter-spacing: 0.05em;
+    }
+    .sec-head a:hover { text-decoration: underline; }
+
+    /* ── SPORT TABS ── */
+    .sport-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .sport-tabs::-webkit-scrollbar { display: none; }
+    .sport-tab {
+      flex-shrink: 0;
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .sport-tab:hover { color: var(--white); border-color: #444; }
+    .sport-tab.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* ── NEWS CARDS ── */
+    .news-featured {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 260px;
+      transition: border-color 0.2s;
+    }
+    .news-featured:hover { border-color: #444; }
+    .news-featured .img-block {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 220px;
+    }
+    .news-featured .img-block .sport-icon {
+      font-size: 5rem;
+      opacity: 0.15;
+      filter: grayscale(1);
+    }
+    .sport-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      margin-right: 4px;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .news-featured .body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .news-featured .meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .news-featured h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+    }
+    .news-featured h3:hover { color: var(--red); }
+    .news-featured .desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+    .news-featured .read-more {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.08em;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .news-featured .read-more:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .news-featured { grid-template-columns: 1fr; }
+    }
+
+    /* small card list */
+    .news-list { display: flex; flex-direction: column; gap: 0; }
+    .news-item {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 0.75rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+      cursor: pointer;
+    }
+    .news-item:hover .news-item-title { color: var(--red); }
+    .news-item-thumb {
+      background: var(--card);
+      border-radius: 3px;
+      height: 55px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .news-item-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: color 0.2s;
+    }
+    .news-item-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      display: flex; gap: 0.5rem; align-items: center;
+    }
+    .sport-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.1rem 0.45rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+    .tag-football  { background: rgba(39,174,96,0.15);  color: #2ecc71; }
+    .tag-cricket   { background: rgba(52,152,219,0.15); color: #3498db; }
+    .tag-tennis    { background: rgba(241,196,15,0.15); color: #f1c40f; }
+    .tag-basketball{ background: rgba(230,126,34,0.15); color: #e67e22; }
+    .tag-formula1  { background: rgba(231,76,60,0.15);  color: #e74c3c; }
+    .tag-chess     { background: rgba(155,89,182,0.15); color: #9b59b6; }
+    .tag-athletics { background: rgba(26,188,156,0.15); color: #1abc9c; }
+    .tag-kabaddi   { background: rgba(230,51,41,0.15);  color: var(--red); }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .sidebar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .sidebar-card .card-head {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Scores widget */
+    .score-row {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .score-row:last-child { border-bottom: none; }
+    .score-teams { font-size: 0.88rem; font-weight: 600; flex: 1; }
+    .score-teams .vs { color: var(--muted); font-size: 0.75rem; margin: 0 0.35rem; }
+    .score-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+      white-space: nowrap;
+    }
+    .score-live {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--green);
+      display: flex; align-items: center; gap: 2px;
+    }
+    .score-sport-tag {
+      font-size: 0.65rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    /* Trending */
+    .trend-item {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: start;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .trend-item:hover { background: rgba(255,255,255,0.02); }
+    .trend-item:last-child { border-bottom: none; }
+    .trend-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--border);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 22px;
+    }
+    .trend-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .trend-meta { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── COMMUNITY / CHAT ── */
+    .community-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 3rem 0;
+      margin-top: 2rem;
+    }
+    .chat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .chat-messages {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+    .chat-msg {
+      display: flex;
+      gap: 0.75rem;
+      align-items: start;
+    }
+    .chat-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+    .chat-msg-body { flex: 1; }
+    .chat-msg-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .chat-username {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .chat-time { font-size: 0.72rem; color: var(--muted); }
+    .chat-badge {
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-mod   { background: rgba(230,51,41,0.2);  color: var(--red); }
+    .badge-fan   { background: rgba(52,152,219,0.2); color: #3498db; }
+    .badge-pro   { background: rgba(241,196,15,0.2); color: var(--yellow); }
+    .chat-text { font-size: 0.88rem; color: #ccc; line-height: 1.55; }
+    .chat-reply-btn {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      margin-top: 0.35rem;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .chat-reply-btn:hover { color: var(--red); }
+    .chat-likes {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-left: 0.75rem;
+    }
+    .chat-likes span { cursor: pointer; transition: color 0.2s; }
+    .chat-likes span:hover { color: var(--red); }
+
+    .chat-input-area {
+      border-top: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .chat-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.55rem 0.85rem;
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .chat-input::placeholder { color: var(--muted); }
+    .chat-input:focus { border-color: var(--red); }
+    .chat-send {
+      background: var(--red);
+      border: none;
+      color: #fff;
+      padding: 0.55rem 1.1rem;
+      border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      letter-spacing: 0.05em;
+    }
+    .chat-send:hover { opacity: 0.85; }
+
+    /* ── SPORTS CATEGORIES ── */
+    .sports-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 2rem;
+    }
+    .sport-cell {
+      background: var(--card);
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-align: center;
+    }
+    .sport-cell:hover { background: #222; }
+    .sport-cell .icon { font-size: 2rem; }
+    .sport-cell .name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sport-cell:hover .name { color: var(--white); }
+    .sport-cell .count {
+      font-size: 0.7rem;
+      color: #555;
+    }
+
+    /* ── CREATOR / FOOTER ── */
+    .creator-strip {
+      background: #111;
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+    }
+    .creator-inner {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .creator-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), #ff6b35);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .creator-info { flex: 1; }
+    .creator-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .creator-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .creator-bio {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .social-link:hover { background: var(--card); border-color: #444; }
+    .social-link.x-link:hover { border-color: var(--white); }
+    .social-link.ig-link:hover { border-color: #e1306c; }
+    .social-icon { font-size: 1rem; }
+
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    footer p { font-size: 0.78rem; color: #555; }
+    footer a { color: var(--red); }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── MISC ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+
+    /* mobile menu btn */
+    .menu-btn {
+      display: none;
+      background: none; border: none;
+      color: var(--white); font-size: 1.4rem; cursor: pointer;
+    }
+    @media (max-width: 900px) { .menu-btn { display: block; } }
+
+    /* animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .news-featured, .news-item, .sport-cell {
+      animation: fadeIn 0.4s ease both;
+    }
+  </style>
+</head>
+<!-- LOGIN MODAL -->
+<div id="loginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:1000;">
+  
+  <div style="background:#1c1c1c; padding:25px; border-radius:8px; width:300px; border:1px solid #2a2a2a;">
+    
+    <h2 style="margin-bottom:15px; font-family:'Barlow Condensed';">Login</h2>
+
+    <input type="text" id="loginUser" placeholder="Username" style="width:100%; padding:10px; margin-bottom:10px; background:#111; border:1px solid #333; color:white;">
+    
+    <input type="password" id="loginPass" placeholder="Password" style="width:100%; padding:10px; margin-bottom:15px; background:#111; border:1px solid #333; color:white;">
+    
+    <button onclick="loginUser()" style="width:100%; padding:10px; background:#e63329; color:white; border:none;">Login</button>
+    
+    <button onclick="closeLogin()" style="margin-top:10px; width:100%; padding:8px; background:none; border:1px solid #444; color:#aaa;">Cancel</button>
+
+  </div>
+</div>
+<body>
+
+<!-- ── TICKER ── -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>LIVE: India vs Australia — 2nd Test, Day 3</span>
+    <span>Real Madrid 1-2 Mallorca — Laliga</span>
+    <span>Djokovic through to Wimbledon Semis</span>
+    <span>Ferrari confirms thier AUDO </span>
+    <span>LeBron James announces retirement plans</span>
+    <span>Rohit Sharma hits big in Wankhede</span>
+    <span>Neeraj Chopra targets World Championships gold</span>
+    <span>IPL 2026: Rain disrupted the game between KKR & PBKS they share a point </span>
+    <span>LIVE: India vs Hong kong — Result 2:1</span>
+    <span>Real Madrid 3-1 Bayern Munich — UCL Quarterfinal</span>
+    <span>Djokovic through to Wimbledon Semis</span>
+    <span>Ferrari P1 in Monaco Qualifying</span>
+    <span>LeBron James announces retirement plans</span>
+    <span>Rohit Sharma hits century in Wankhede</span>
+    <span>Neeraj Chopra targets World Championships gold</span>
+    <span>IPL 2025 Final: MI vs CSK confirmed</span>
+  </div>
+</div>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="nav-logo">SPORTS<span>FORNERDS</span></div>
+  <ul class="nav-links">
+    <li><a href="#top" class="active">Home</a></li>
+    <li><a href="#football">Football</a></li>
+    <li><a href="#cricket">Cricket</a></li>
+    <li><a href="#tennis">Tennis</a></li>
+    <li><a href="#basketball">Basketball</a></li>
+    <li><a href="#formula1">Formula 1</a></li>
+    <li><a href="#athletics">Athletics</a></li>
+    <li><a href="#chess">Chess</a></li>
+    <li><a href="#kabaddi">Kabaddi</a></li>
+    <li><a href="#community">Community</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-ghost" onclick="openLogin()">Sign In</button>
+    <button class="btn btn-red" onclick="openSignup()">Join Free</button>
+  </div>
+  <button class="menu-btn" onclick="alert('Mobile menu coming soon!')">☰</button>
+</nav>
+
+<!-- ── MAIN ── -->
+<div id="top" class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-label">⚡ EVERY SPORT. EVERY STORY.</div>
+    <h1>Your World.<br>Their <em>Game.</em></h1>
+    <p>Live scores, breaking news, deep analysis, and a community of fans for football, cricket, tennis, F1, basketball and everything in between.</p>
+  </div>
+
+  <!-- Sport filter tabs -->
+  <div class="sport-tabs" id="sport-tabs">
+    <div class="sport-tab active" onclick="filterSport(this,'all')">All Sports</div>
+    <div class="sport-tab" onclick="filterSport(this,'football')">⚽ Football</div>
+    <div class="sport-tab" onclick="filterSport(this,'cricket')">🏏 Cricket</div>
+    <div class="sport-tab" onclick="filterSport(this,'tennis')">🎾 Tennis</div>
+    <div class="sport-tab" onclick="filterSport(this,'basketball')">🏀 Basketball</div>
+    <div class="sport-tab" onclick="filterSport(this,'formula1')">🏎️ Formula 1</div>
+    <div class="sport-tab" onclick="filterSport(this,'athletics')">🏃 Athletics</div>
+    <div class="sport-tab" onclick="filterSport(this,'chess')">♟️ Chess</div>
+    <div class="sport-tab" onclick="filterSport(this,'kabaddi')">🤼 Kabaddi</div>
+  </div>
+
+  <!-- Main grid -->
+  <div class="grid-main">
+
+    <!-- LEFT COLUMN -->
+    <div>
+
+      <!-- FEATURED NEWS -->
+      <div class="sec-head">
+        <h2>🔥 <span>Top</span> <span class="accent">Stories</span></h2>
+        <a href="#all-news">View All →</a>
+      </div>
+
+      <!-- Featured card 1 -->
+      <div id="football" class="news-featured" data-sport="football">
+        <div class="img-block">
+          <div class="sport-icon">⚽</div>
+          <div class="sport-badge"><span class="live-dot"></span>LIVE</div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="sport-tag tag-football">Football</span>
+            <span>UCL · 2 min ago</span>
+          </div>
+          <h3>Real Madrid Cruise Past Bayern 3-1 in Stunning UCL Quarterfinal</h3>
+          <p class="desc">Vinicius Jr. was unstoppable tonight at the Bernabéu, scoring twice and assisting once as Madrid put on a clinic to take a commanding lead in the tie.</p>
+          <a class="read-more" href="https://www.bbc.com/sport/football" target="_blank" rel="noopener">Read Full Story →</a>
+        </div>
+      </div>
+
+      <!-- Featured card 2 -->
+      <div id="cricket" class="news-featured" data-sport="cricket">
+        <div class="img-block">
+          <div class="sport-icon">🏏</div>
+          <div class="sport-badge" style="background:#3498db;">CRICKET</div>
+        </div>
+        <div class="body">
+          <div class="meta">
+            <span class="sport-tag tag-cricket">Cricket</span>
+            <span>Test Series · 1 hr ago</span>
+          </div>
+          <h3>Rohit Sharma's Majestic Century Puts India in Command at Wankhede</h3>
+          <p class="desc">India's captain crafted a stunning 134* off 198 balls, his technique against the short ball impeccable, as India declared on 487/6 against Australia.</p>
+          <a class="read-more" href="https://www.bbc.com/sport/cricket" target="_blank" rel="noopener">Read Full Story →</a>
+        </div>
+      </div>
+
+      <hr class="divider"/>
+
+      <!-- NEWS LIST -->
+      <div class="sec-head">
+        <h2>📰 <span class="accent">Latest</span> News</h2>
+        <a href="https://www.espn.com" target="_blank" rel="noopener">ESPN →</a>
+      </div>
+
+      <div class="news-list" id="news-list">
+
+        <div class="news-item" data-sport="tennis" onclick="window.open('https://www.bbc.com/sport/tennis','_blank')">
+          <div class="news-item-thumb">🎾</div>
+          <div>
+            <div class="news-item-title">Djokovic Fights Through Five Sets to Reach Wimbledon Semifinals</div>
+            <div class="news-item-meta">
+              <span class="sport-tag tag-tennis">Tennis</span>
+              Wimbledon · 3 hrs ago
+            </div>
+          </div>
+        </div>
+
+        <div class="news-item" data-sport="formula1" onclick="window.open('https://www.formula1.com','_blank')">
+          <div class="news-item-thumb">🏎️</div>
+          <div>
+            <div class="news-item-title">Ferrari Lock Out Front Row as Leclerc Takes Monaco Pole</div>
+            <div class="news-item-meta">
+              <span class="sport-tag tag-formula1">Formula 1</span>
+              Monaco GP · 4 hrs ago
+            </div>
+          </div>
+        </div>
+
+        <div class="news-item" data-sport="basketball" onclick="window.open('https://www.nba.com','_blank')">
+          <div class="news-item-thumb">🏀</div>
+          <div>
+            <div class="news-item-title">LeBron James Drops 42 Points in Possible Last Regular Season Game</div>
+            <div class="news-item-meta">
+              <span class="sport-tag tag-basketball">Basketball</span>
+              NBA · 5 hrs ago
+            </div>
+          </div>
+        </div>
+
+        <div class="news-item" data-sport="chess" onclick="window.open('https://www.chess.com','_blank')">
+          <div class="news-item-thumb">♟️</div>
+          <div>
+            <div class="news-item-title" id="chess">Praggnanandhaa Stuns World Champion Gukesh in Candidates Classic</div>
+            <div class="news-item-meta">
+              <span class="sport-tag tag-chess">Chess</span>
+              Candidates · 6 hrs ago
+            </div>
+          </div>
+        </div>
+
+        <div class="news-item" data-sport="athletics" onclick="window.open('https://worldathletics.org','_blank')">
+          <div class="news-item-thumb">🏃</div>
+          <div>
+            <div class="news-item-title" id="athletics">Neeraj Chopra Breaks National Record with 91.5m Throw in Zurich</div>
+            <div class="news-item-meta">
+              <span class="sport-tag tag-athletics">Athletics</span>
+              Diamond League · 8 hrs ago
+            </div>
+          </div>
+        </div>
+
+        <div class="news-item" data-sport="kabaddi" onclick="window.open('https://www.prokabaddi.com','_blank')">
+          <div class="news-item-thumb">🤼</div>
+          <div>
+            <div class="news-item-title" id="kabaddi">Patna Pirates Edge Bengaluru Bulls in PKL Thriller — Last Raid Decides It</div>
+            <div class="news-item-meta">
+              <span class="sport-tag tag-kabaddi">Kabaddi</span>
+              PKL · 9 hrs ago
+            </div>
+          </div>
+        </div>
+
+        <div class="news-item" data-sport="cricket" onclick="window.open('https://www.espncricinfo.com','_blank')">
+          <div class="news-item-thumb">🏏</div>
+          <div>
+            <div class="news-item-title">IPL 2025 Final Set: Mumbai Indians vs Chennai Super Kings Return at Wankhede</div>
+            <div class="news-item-meta">
+              <span class="sport-tag tag-cricket">Cricket</span>
+              IPL · 10 hrs ago
+            </div>
+          </div>
+        </div>
+
+        <div class="news-item" data-sport="football" onclick="window.open('https://www.bbc.com/sport/football','_blank')">
+          <div class="news-item-thumb">⚽</div>
+          <div>
+            <div class="news-item-title">Premier League Title Race Goes to Final Day — Arsenal, City, Liverpool Level on Points</div>
+            <div class="news-item-meta">
+              <span class="sport-tag tag-football">Football</span>
+              Premier League · 12 hrs ago
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end news-list -->
+
+      <hr class="divider"/>
+
+      <!-- SPORT CATEGORIES -->
+      <div class="sec-head">
+        <h2>🏟️ <span class="accent">Browse</span> by Sport</h2>
+      </div>
+      <div class="sports-grid">
+        <div class="sport-cell" onclick="window.open('https://www.bbc.com/sport/football','_blank')">
+          <div class="icon">⚽</div><div class="name">Football</div><div class="count">2.4k articles</div>
+        </div>
+        <div class="sport-cell" onclick="window.open('https://www.espncricinfo.com','_blank')">
+          <div class="icon">🏏</div><div class="name">Cricket</div><div class="count">1.8k articles</div>
+        </div>
+        <div class="sport-cell" onclick="window.open('https://www.atptour.com','_blank')">
+          <div class="icon">🎾</div><div class="name">Tennis</div><div class="count">940 articles</div>
+        </div>
+        <div class="sport-cell" onclick="window.open('https://www.nba.com','_blank')">
+          <div class="icon">🏀</div><div class="name">Basketball</div><div class="count">870 articles</div>
+        </div>
+        <div class="sport-cell" onclick="window.open('https://www.formula1.com','_blank')">
+          <div class="icon">🏎️</div><div class="name">Formula 1</div><div class="count">620 articles</div>
+        </div>
+        <div class="sport-cell" onclick="window.open('https://worldathletics.org','_blank')">
+          <div class="icon">🏃</div><div class="name">Athletics</div><div class="count">510 articles</div>
+        </div>
+        <div class="sport-cell" onclick="window.open('https://www.chess.com','_blank')">
+          <div class="icon">♟️</div><div class="name">Chess</div><div class="count">380 articles</div>
+        </div>
+        <div class="sport-cell" onclick="window.open('https://www.prokabaddi.com','_blank')">
+          <div class="icon">🤼</div><div class="name">Kabaddi</div><div class="count">290 articles</div>
+        </div>
+        <div class="sport-cell" onclick="window.open('https://www.bbc.com/sport/boxing','_blank')">
+          <div class="icon">🥊</div><div class="name">Boxing</div><div class="count">240 articles</div>
+        </div>
+        <div class="sport-cell" onclick="window.open('https://www.olympics.com','_blank')">
+          <div class="icon">🏊</div><div class="name">Swimming</div><div class="count">210 articles</div>
+        </div>
+        <div class="sport-cell" onclick="window.open('https://www.badmintonworld.tv','_blank')">
+          <div class="icon">🏸</div><div class="name">Badminton</div><div class="count">195 articles</div>
+        </div>
+        <div class="sport-cell" onclick="window.open('https://www.bbc.com/sport','_blank')">
+          <div class="icon">🎯</div><div class="name">More</div><div class="count">View all →</div>
+        </div>
+      </div>
+
+    </div><!-- end left col -->
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Live Scores -->
+      <div class="sidebar-card">
+        <div class="card-head">⚡ Live Scores</div>
+        <div class="score-row">
+          <div>
+            <div class="score-sport-tag">CRICKET · 2nd Test</div>
+            <div class="score-teams">India <span class="vs">vs</span> Australia</div>
+          </div>
+          <div>
+            <div class="score-val">342/6</div>
+            <div class="score-live"><span class="live-dot"></span>LIVE · 68 ov</div>
+          </div>
+        </div>
+        <div class="score-row">
+          <div>
+            <div class="score-sport-tag">FOOTBALL · UCL</div>
+            <div class="score-teams">Real Madrid <span class="vs">vs</span> Bayern</div>
+          </div>
+          <div>
+            <div class="score-val">3 – 1</div>
+            <div class="score-live"><span class="live-dot"></span>78'</div>
+          </div>
+        </div>
+        <div class="score-row">
+          <div>
+            <div class="score-sport-tag">NBA · Playoffs</div>
+            <div class="score-teams">Lakers <span class="vs">vs</span> Celtics</div>
+          </div>
+          <div>
+            <div class="score-val">98 – 102</div>
+            <div class="score-live"><span class="live-dot"></span>Q3</div>
+          </div>
+        </div>
+        <div class="score-row">
+          <div>
+            <div class="score-sport-tag">TENNIS · Wimbledon</div>
+            <div class="score-teams">Djokovic <span class="vs">vs</span> Alcaraz</div>
+          </div>
+          <div>
+            <div class="score-val">6-3 4-6 6-4</div>
+            <div class="score-live"><span class="live-dot"></span>3rd SET</div>
+          </div>
+        </div>
+        <div class="score-row" style="justify-content:center;">
+          <a href="https://www.espn.com/scores" target="_blank" rel="noopener" style="font-size:0.78rem; color:var(--red); font-weight:700;">All Scores on ESPN →</a>
+        </div>
+      </div>
+
+      <!-- Trending -->
+      <div class="sidebar-card">
+        <div class="card-head">📈 Trending Now</div>
+        <div class="trend-item" onclick="window.open('https://www.bbc.com/sport/football','_blank')">
+          <div class="trend-num">01</div>
+          <div>
+            <div class="trend-title">Vinicius Jr UCL Hat-trick</div>
+            <div class="trend-meta">Football · 84k reads</div>
+          </div>
+        </div>
+        <div class="trend-item" onclick="window.open('https://www.espncricinfo.com','_blank')">
+          <div class="trend-num">02</div>
+          <div>
+            <div class="trend-title">Rohit Sharma 134* vs Australia</div>
+            <div class="trend-meta">Cricket · 71k reads</div>
+          </div>
+        </div>
+        <div class="trend-item" onclick="window.open('https://www.formula1.com','_blank')">
+          <div class="trend-num">03</div>
+          <div>
+            <div class="trend-title">Ferrari Monaco 1-2</div>
+            <div class="trend-meta">Formula 1 · 58k reads</div>
+          </div>
+        </div>
+        <div class="trend-item" onclick="window.open('https://worldathletics.org','_blank')">
+          <div class="trend-num">04</div>
+          <div>
+            <div class="trend-title">Neeraj Chopra 91.5m NR</div>
+            <div class="trend-meta">Athletics · 47k reads</div>
+          </div>
+        </div>
+        <div class="trend-item" onclick="window.open('https://www.chess.com','_blank')">
+          <div class="trend-num">05</div>
+          <div>
+            <div class="trend-title">Pragg beats Gukesh</div>
+            <div class="trend-meta">Chess · 39k reads</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Follow links -->
+      <div class="sidebar-card">
+        <div class="card-head">🔗 Quick Links</div>
+        <div style="padding:0.75rem 1rem; display:flex; flex-direction:column; gap:0.5rem;">
+          <a href="https://www.bbc.com/sport" target="_blank" rel="noopener" style="font-size:0.85rem; color:var(--muted); display:flex; align-items:center; gap:0.5rem; padding:0.4rem 0; border-bottom:1px solid var(--border); transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--muted)'">🌐 BBC Sport</a>
+          <a href="https://www.espn.com" target="_blank" rel="noopener" style="font-size:0.85rem; color:var(--muted); display:flex; align-items:center; gap:0.5rem; padding:0.4rem 0; border-bottom:1px solid var(--border); transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--muted)'">🏈 ESPN</a>
+          <a href="https://www.espncricinfo.com" target="_blank" rel="noopener" style="font-size:0.85rem; color:var(--muted); display:flex; align-items:center; gap:0.5rem; padding:0.4rem 0; border-bottom:1px solid var(--border); transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--muted)'">🏏 ESPNCricinfo</a>
+          <a href="https://www.formula1.com" target="_blank" rel="noopener" style="font-size:0.85rem; color:var(--muted); display:flex; align-items:center; gap:0.5rem; padding:0.4rem 0; border-bottom:1px solid var(--border); transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--muted)'">🏎️ Formula 1 Official</a>
+          <a href="https://www.nba.com" target="_blank" rel="noopener" style="font-size:0.85rem; color:var(--muted); display:flex; align-items:center; gap:0.5rem; padding:0.4rem 0; border-bottom:1px solid var(--border); transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--muted)'">🏀 NBA Official</a>
+          <a href="https://worldathletics.org" target="_blank" rel="noopener" style="font-size:0.85rem; color:var(--muted); display:flex; align-items:center; gap:0.5rem; padding:0.4rem 0; transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--muted)'">🏃 World Athletics</a>
+        </div>
+      </div>
+
+    </aside>
+  </div><!-- end grid-main -->
+</div><!-- end container -->
+
+<!-- ── COMMUNITY CHAT ── -->
+<div id="community" class="community-section">
+  <div class="container">
+    <div class="sec-head" style="margin-bottom:1.5rem;">
+      <h2>💬 <span class="accent">Community</span> Chat</h2>
+      <span style="font-size:0.78rem; color:var(--green);"><span class="live-dot"></span>142 online now</span>
+    </div>
+    <p style="color:var(--muted); font-size:0.88rem; margin-bottom:1.5rem;">Talk sport with fans from everywhere. Reply, react, debate — all in one place.</p>
+
+    <div class="chat-box">
+      <div class="chat-messages" id="chat-messages">
+
+        <div class="chat-msg">
+          <div class="chat-avatar" style="background:linear-gradient(135deg,#e63329,#ff6b35);">R</div>
+          <div class="chat-msg-body">
+            <div class="chat-msg-header">
+              <span class="chat-username">RajuFootball</span>
+              <span class="chat-badge badge-fan">FAN</span>
+              <span class="chat-time">2 min ago</span>
+            </div>
+            <div class="chat-text">Vinicius is absolutely unplayable right now. Bayern had no answer for him. UCL is Madrid's to lose honestly 🔥</div>
+            <div>
+              <button class="chat-reply-btn" onclick="setReply('RajuFootball')">↩ Reply</button>
+              <span class="chat-likes"><span onclick="like(this)">❤️ 24</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-msg">
+          <div class="chat-avatar" style="background:linear-gradient(135deg,#3498db,#1abc9c);">K</div>
+          <div class="chat-msg-body">
+            <div class="chat-msg-header">
+              <span class="chat-username">KarthikCricket</span>
+              <span class="chat-badge badge-pro">PRO</span>
+              <span class="chat-time">5 min ago</span>
+            </div>
+            <div class="chat-text">Rohit's technique against short pitch is just a masterclass. Best opening batter India has ever had in Tests, change my mind.</div>
+            <div>
+              <button class="chat-reply-btn" onclick="setReply('KarthikCricket')">↩ Reply</button>
+              <span class="chat-likes"><span onclick="like(this)">❤️ 41</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-msg">
+          <div class="chat-avatar" style="background:linear-gradient(135deg,#9b59b6,#3498db);">S</div>
+          <div class="chat-msg-body">
+            <div class="chat-msg-header">
+              <span class="chat-username">SportZone_Mod</span>
+              <span class="chat-badge badge-mod">MOD</span>
+              <span class="chat-time">8 min ago</span>
+            </div>
+            <div class="chat-text">Welcome to SportZone community! Keep it clean, keep it sporty 🏆 Feel free to discuss any sport — we're all fans here.</div>
+            <div>
+              <button class="chat-reply-btn" onclick="setReply('SportZone_Mod')">↩ Reply</button>
+              <span class="chat-likes"><span onclick="like(this)">❤️ 67</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-msg">
+          <div class="chat-avatar" style="background:linear-gradient(135deg,#f1c40f,#e67e22);">P</div>
+          <div class="chat-msg-body">
+            <div class="chat-msg-header">
+              <span class="chat-username">PriyaF1Fan</span>
+              <span class="chat-badge badge-fan">FAN</span>
+              <span class="chat-time">11 min ago</span>
+            </div>
+            <div class="chat-text">Ferrari 1-2 in Monaco qualifying! Haven't seen that in years. If they don't win from here there's something seriously wrong 😂🏎️</div>
+            <div>
+              <button class="chat-reply-btn" onclick="setReply('PriyaF1Fan')">↩ Reply</button>
+              <span class="chat-likes"><span onclick="like(this)">❤️ 33</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-msg">
+          <div class="chat-avatar" style="background:linear-gradient(135deg,#2ecc71,#1abc9c);">N</div>
+          <div class="chat-msg-body">
+            <div class="chat-msg-header">
+              <span class="chat-username">NeerajFanatic</span>
+              <span class="chat-badge badge-fan">FAN</span>
+              <span class="chat-time">15 min ago</span>
+            </div>
+            <div class="chat-text">91.5m NR for Neeraj! 🇮🇳 The man is just built different. World record before he retires, I'm calling it now.</div>
+            <div>
+              <button class="chat-reply-btn" onclick="setReply('NeerajFanatic')">↩ Reply</button>
+              <span class="chat-likes"><span onclick="like(this)">❤️ 58</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="chat-input-area">
+        <div class="chat-avatar" style="background:linear-gradient(135deg,#555,#333); font-size:0.8rem; width:32px; height:32px;">You</div>
+        <input class="chat-input" id="chat-input" type="text" placeholder="Share your thoughts on today's sports…" maxlength="300"/>
+        <button class="chat-send" onclick="sendMessage()">Send</button>
+      </div>
+      <div id="reply-indicator" style="display:none; padding:0.4rem 1rem; font-size:0.78rem; color:var(--muted); background:rgba(230,51,41,0.07); border-top:1px solid var(--border);">
+        Replying to <span id="reply-to" style="color:var(--red); font-weight:700;"></span>
+        <button onclick="clearReply()" style="background:none;border:none;color:var(--muted);cursor:pointer;margin-left:0.5rem;font-size:0.75rem;">✕ Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CREATOR ── -->
+<div class="creator-strip">
+  <div class="container">
+    <div class="creator-inner">
+      <div class="creator-avatar">A</div>
+      <div class="creator-info">
+        <div class="creator-label">Created & Curated by</div>
+        <div class="creator-name">Anandhu S</div>
+        <div class="creator-bio">Sports enthusiast · Bringing every sport to one place for fans everywhere.</div>
+      </div>
+      <div class="social-links">
+        <a class="social-link x-link" href="https://x.com/Anandhuss__" target="_blank" rel="noopener">
+          <span class="social-icon">𝕏</span> @Anandhuss__
+        </a>
+        <a class="social-link ig-link" href="https://instagram.com/anandhu.s.__" target="_blank" rel="noopener">
+          <span class="social-icon">📸</span> anandhu.s.__
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>
+    © 2025 <strong>SportsForNerds</strong> · Built by <a href="https://x.com/Anandhuss__" target="_blank" rel="noopener">Anandhu S</a> ·
+    <a href="https://x.com/Anandhuss__" target="_blank" rel="noopener">X</a> ·
+    <a href="https://instagram.com/anandhu.s.__" target="_blank" rel="noopener">Instagram</a>
+  </p>
+  <p style="margin-top:0.4rem;">News links redirect to official sources — BBC Sport, ESPN, ESPNCricinfo, Formula1.com, NBA.com, and World Athletics.</p>
+</footer>
+
+<script>
+  // ── SPORT FILTER ──
+  function filterSport(el, sport) {
+    document.querySelectorAll('.sport-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('[data-sport]').forEach(item => {
+      item.style.display = (sport === 'all' || item.dataset.sport === sport) ? '' : 'none';
+    });
+  }
+
+  // ── CHAT ──
+  let replyTo = null;
+  const colors = [
+    'linear-gradient(135deg,#e63329,#ff6b35)',
+    'linear-gradient(135deg,#3498db,#1abc9c)',
+    'linear-gradient(135deg,#9b59b6,#3498db)',
+    'linear-gradient(135deg,#f1c40f,#e67e22)',
+    'linear-gradient(135deg,#2ecc71,#1abc9c)',
+    'linear-gradient(135deg,#e74c3c,#8e44ad)',
+  ];
+
+  function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const container = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-msg';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    div.innerHTML = `
+      <div class="chat-avatar" style="background:${color};">Y</div>
+      <div class="chat-msg-body">
+        <div class="chat-msg-header">
+          <span class="chat-username">You</span>
+          <span class="chat-badge badge-fan">FAN</span>
+          <span class="chat-time">just now</span>
+        </div>
+        ${replyTo ? `<div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.3rem;">↩ Replying to <strong style="color:var(--red);">@${replyTo}</strong></div>` : ''}
+        <div class="chat-text">${text.replace(/</g,'&lt;')}</div>
+        <div>
+          <button class="chat-reply-btn">↩ Reply</button>
+          <span class="chat-likes"><span onclick="like(this)">❤️ 0</span></span>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+    input.value = '';
+    clearReply();
+  }
+
+  function like(el) {
+    const parts = el.textContent.split(' ');
+    const count = parseInt(parts[1] || '0') + 1;
+    el.textContent = `❤️ ${count}`;
+    el.style.color = 'var(--red)';
+  }
+
+  function setReply(name) {
+    replyTo = name;
+    document.getElementById('reply-to').textContent = '@' + name;
+    document.getElementById('reply-indicator').style.display = 'block';
+    document.getElementById('chat-input').focus();
+    document.getElementById('chat-input').placeholder = `Replying to @${name}…`;
+  }
+
+  function clearReply() {
+    replyTo = null;
+    document.getElementById('reply-indicator').style.display = 'none';
+    document.getElementById('chat-input').placeholder = 'Share your thoughts on today\'s sports…';
+  }
+
+  // send on Enter key
+  document.getElementById('chat-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+  // ── SCROLL ACTIVE NAV ──
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    const pos = window.scrollY + 80;
+    navLinks.forEach(link => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target && target.offsetTop <= pos && target.offsetTop + target.offsetHeight > pos) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  });
+  function openLogin() {
+  document.getElementById('loginModal').style.display = 'flex';
+}
+
+function closeLogin() {
+  document.getElementById('loginModal').style.display = 'none';
+}
+
+function loginUser() {
+  const user = document.getElementById('loginUser').value;
+  const pass = document.getElementById('loginPass').value;
+
+  // DEMO LOGIN (you can change this)
+  if (user === "admin" && pass === "1234") {
+    alert("Login successful!");
+
+    // change UI after login
+    document.querySelector('.btn-ghost').textContent = user;
+
+    closeLogin();
+  } else {
+    alert("Invalid username or password");
+  }
+}
+// ── SIGNUP ──
+function openSignup() {
+  document.getElementById('signupModal').style.display = 'flex';
+}
+
+function closeSignup() {
+  document.getElementById('signupModal').style.display = 'none';
+}
+
+function signupUser() {
+  const user = document.getElementById('signupUser').value;
+  const pass = document.getElementById('signupPass').value;
+
+  if (!user || !pass) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+
+  // check if user exists
+  const exists = users.find(u => u.username === user);
+  if (exists) {
+    alert("Username already exists");
+    return;
+  }
+
+  users.push({ username: user, password: pass });
+  localStorage.setItem('users', JSON.stringify(users));
+
+  alert("Account created! Now login.");
+  closeSignup();
+}
+</script>
+<!-- SIGNUP MODAL -->
+<div id="signupModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:1000;">
+  
+  <div style="background:#1c1c1c; padding:25px; border-radius:8px; width:300px; border:1px solid #2a2a2a;">
+    
+    <h2 style="margin-bottom:15px;">Sign Up</h2>
+
+    <input type="text" id="signupUser" placeholder="Username" style="width:100%; padding:10px; margin-bottom:10px;">
+    
+    <input type="password" id="signupPass" placeholder="Password" style="width:100%; padding:10px; margin-bottom:15px;">
+    
+    <button onclick="signupUser()" style="width:100%; padding:10px; background:#e63329; color:white; border:none;">Create Account</button>
+    
+    <button onclick="closeSignup()" style="margin-top:10px; width:100%; padding:8px;">Cancel</button>
+
+  </div>
+</div>
+</body>
+</html>
